@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>4 - Riepilogo</title>
+</head>
+<body>
+    <h2>4. Riepilogo Dati Inseriti</h2>
+    <div id="riepilogo"></div>
+    <br>
+    <button onclick="ricomincia()">Cancella e Ricomincia</button>
+
+    <script>
+        // Recupera le stringhe e le divide nuovamente in array usando split('|')
+        const pers = localStorage.getItem('datiPersonali').split('|');
+        const sped = localStorage.getItem('datiSpedizione').split('|');
+        const fatt = localStorage.getItem('datiFatturazione').split('|');
+
+        document.getElementById('riepilogo').innerHTML = `
+            <h3>Dati Personali</h3>
+            <p><strong>Nome:</strong> ${pers[0]}</p>
+            <p><strong>Cognome:</strong> ${pers[1]}</p>
+            <p><strong>Età:</strong> ${pers[2]}</p>
+            <p><strong>Sesso:</strong> ${pers[3]}</p>
+
+            <h3>Dati di Spedizione</h3>
+            <p><strong>Indirizzo:</strong> ${sped[0]}</p>
+            <p><strong>Città:</strong> ${sped[1]}</p>
+            <p><strong>Nazione:</strong> ${sped[2]}</p>
+
+            <h3>Dati di Fatturazione</h3>
+            <p><strong>Indirizzo:</strong> ${fatt[0]}</p>
+            <p><strong>Città:</strong> ${fatt[1]}</p>
+            <p><strong>Nazione:</strong> ${fatt[2]}</p>
+            <p><strong>Codice Fiscale:</strong> ${fatt[3]}</p>
+        `;
+
+        function ricomincia() {
+            localStorage.clear();
+            window.location.href = 'pagina1.html';
+        }
+    </script>
+</body>
+</html>
