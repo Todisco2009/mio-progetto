@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>2 - Dati di Spedizione</title>
+</head>
+<body>
+    <h2>2. Dati di Spedizione</h2>
+    <form onsubmit="salvaEContinua(event)">
+        <p><input type="text" id="indirizzo" placeholder="Indirizzo" required></p>
+        <p><input type="text" id="citta" placeholder="Città" required></p>
+        <p><input type="text" id="nazione" placeholder="Nazione" required></p>
+        <button type="submit">Avanti</button>
+    </form>
+
+    <script>
+        function salvaEContinua(e) {
+            e.preventDefault();
+
+            const dati = [
+                document.getElementById('indirizzo').value,
+                document.getElementById('citta').value,
+                document.getElementById('nazione').value
+            ];
+
+            localStorage.setItem('datiSpedizione', dati.join('|'));
+            window.location.href = 'pagina3.html';
+        }
+    </script>
+</body>
+</html>
